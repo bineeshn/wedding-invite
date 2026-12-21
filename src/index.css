@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   ELEGANT KERALA HINDU WEDDING — CENTRALIZED DESIGN TOKENS
+   ============================================================================ */
+:root {
+  /* Primary Palette */
+  --kerala-burgundy: #861d2a;
+  --kerala-burgundy-hover: #9b2433;
+  --kerala-burgundy-deep: #6e1621;
+  --kerala-ivory: #fbf7ef;
+  --kerala-gold: #b58a43;
+  --kerala-cream: #f5ebdd;
+
+  /* Supporting Palette */
+  --kerala-brown: #49352c;
+  --kerala-brown-soft: #6b5346;
+  --kerala-gold-muted: #d6b77a;
+  --kerala-beige: #e9ddc9;
+
+  /* Surfaces, Borders & Shadows */
+  --kerala-radius-card: 1rem;
+  --kerala-radius-tile: 0.75rem;
+  --kerala-shadow-card: 0 6px 22px rgba(73, 53, 44, 0.08), 0 1px 3px rgba(181, 138, 67, 0.12);
+  --kerala-shadow-btn: 0 5px 16px rgba(134, 29, 42, 0.24);
+  --kerala-shadow-soft: 0 3px 12px rgba(73, 53, 44, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: #1c120b;
+  color: var(--kerala-brown);
+}
+
+/* Hide scrollbars completely while preserving scroll functionality */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Typography System */
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+.font-serif-classic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.font-sanskrit {
+  font-family: 'Noto Serif Devanagari', serif;
+}
+
+/* Warm Ivory Handmade Paper Surface with Subtle Kasavu Dot Texture */
+.ivory-paper-surface {
+  background-color: var(--kerala-ivory);
+  background-image:
+    radial-gradient(rgba(181, 138, 67, 0.055) 1px, transparent 0),
+    linear-gradient(180deg, var(--kerala-ivory) 0%, #f8f1e5 50%, var(--kerala-ivory) 100%);
+  background-size: 26px 26px, 100% 100%;
+}
+
+/* Subtle Kerala Kasavu Double Antique-Gold Side Framing */
+.kerala-kasavu-frame {
+  border-left: 1px solid rgba(214, 183, 122, 0.48);
+  border-right: 1px solid rgba(214, 183, 122, 0.48);
+}
+
+/* Reusable Card Surface */
+.kerala-card {
+  position: relative;
+  background-color: var(--kerala-cream);
+  background-image: linear-gradient(180deg, var(--kerala-ivory) 0%, var(--kerala-cream) 100%);
+  border: 1px solid var(--kerala-gold-muted);
+  border-radius: var(--kerala-radius-card);
+  box-shadow: var(--kerala-shadow-card);
+}
+
+/* Subtle Inner Double-Border Card Accent (Traditional Invitation Feel) */
+.kerala-card-inner {
+  background-color: var(--kerala-ivory);
+  border: 1px solid var(--kerala-beige);
+  border-radius: var(--kerala-radius-tile);
+  box-shadow: inset 0 1px 2px rgba(73, 53, 44, 0.04);
+}
+
+/* Traditional Kerala Gold Hairline Divider */
+.kerala-rule-left {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent 0%, var(--kerala-gold-muted) 55%, var(--kerala-gold) 100%);
+}
+.kerala-rule-right {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(270deg, transparent 0%, var(--kerala-gold-muted) 55%, var(--kerala-gold) 100%);
+}
+.kerala-rule-burgundy-left {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent 0%, rgba(134, 29, 42, 0.45) 55%, var(--kerala-burgundy) 100%);
+}
+.kerala-rule-burgundy-right {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(270deg, transparent 0%, rgba(134, 29, 42, 0.45) 55%, var(--kerala-burgundy) 100%);
+}
+
+/* Reusable Primary & Secondary Buttons */
+.kerala-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--kerala-burgundy);
+  color: var(--kerala-ivory);
+  border: 1px solid rgba(214, 183, 122, 0.55);
+  border-radius: 9999px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: var(--kerala-shadow-btn);
+  transition: background-color 220ms ease, transform 180ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  cursor: pointer;
+}
+.kerala-btn-primary:hover {
+  background-color: var(--kerala-burgundy-hover);
+  border-color: var(--kerala-gold-muted);
+  box-shadow: 0 7px 20px rgba(134, 29, 42, 0.3);
+  transform: translateY(-1px);
+}
+.kerala-btn-primary:active {
+  transform: scale(0.97);
+}
+.kerala-btn-primary:focus-visible {
+  outline: 2px solid var(--kerala-gold);
+  outline-offset: 2px;
+}
+
+.kerala-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--kerala-ivory);
+  color: var(--kerala-brown);
+  border: 1px solid var(--kerala-gold-muted);
+  border-radius: 9999px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: var(--kerala-shadow-soft);
+  transition: background-color 220ms ease, transform 180ms ease, border-color 220ms ease, color 220ms ease;
+  cursor: pointer;
+}
+.kerala-btn-secondary:hover {
+  background-color: var(--kerala-cream);
+  border-color: var(--kerala-gold);
+  color: var(--kerala-burgundy);
+  transform: translateY(-1px);
+}
+.kerala-btn-secondary:active {
+  transform: scale(0.97);
+}
+.kerala-btn-secondary:focus-visible {
+  outline: 2px solid var(--kerala-gold);
+  outline-offset: 2px;
+}
+
+/* Subtle Temple Corner Bracket Decoration */
+.kerala-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--kerala-gold);
+  opacity: 0.65;
+}
+.kerala-corner--tl {
+  top: 7px;
+  left: 7px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+  border-top-left-radius: 4px;
+}
+.kerala-corner--tr {
+  top: 7px;
+  right: 7px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  border-top-right-radius: 4px;
+}
+.kerala-corner--bl {
+  bottom: 7px;
+  left: 7px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+  border-bottom-left-radius: 4px;
+}
+.kerala-corner--br {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+  border-bottom-right-radius: 4px;
+}
+
+/* Gentle Scroll-Reveal Transitions */
+.kerala-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.kerala-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ambient Traditional Lamp & Control Keyframes */
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0px); opacity: 0.96; }
+  35% { transform: scaleY(1.08) scaleX(0.94) translateY(-0.7px); opacity: 1; }
+  70% { transform: scaleY(0.94) scaleX(1.04) translateY(0.3px); opacity: 0.9; }
+}
+.lamp-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 1.9s ease-in-out infinite;
+}
+.lamp-flame-alt {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 2.35s ease-in-out 0.45s infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.72; }
+  70% { transform: scale(1.38); opacity: 0; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+.tap-pulse-ring {
+  animation: pulseRing 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes garlandSway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+.garland-sway-left {
+  transform-origin: 9.8% 41%;
+  animation: garlandSway 6.2s ease-in-out infinite;
+  will-change: transform;
+}
+.garland-sway-right {
+  transform-origin: 90.0% 41%;
+  animation: garlandSway 7.1s ease-in-out -1.4s infinite;
+  will-change: transform;
+}
+
+/* Accessibility: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kerala-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .lamp-flame,
+  .lamp-flame-alt,
+  .tap-pulse-ring,
+  .garland-sway-left,
+  .garland-sway-right {
+    animation: none;
+  }
+  .kerala-btn-primary,
+  .kerala-btn-secondary {
+    transition: none;
+  }
+}
