@@ -1,22 +1,30 @@
-# Meera & Arjun – Wedding Invitation (React + Vite + Tailwind)
+# Sandra & Bineesh – Wedding Invitation
 
-## Run
+Traditional Kerala Hindu wedding invitation built with React, Vite, and Tailwind CSS.
+
+## Local Development
+
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build in dist/
+npm run dev              # http://localhost:5173
+npm run dev -- --host    # Expose on your local network for phone/tablet testing
+npm run build            # Production build in dist/
 npm run preview
 ```
 
-## Assets (public/)
-- `opening-v6.webm` – door-opening intro video (plays muted, freezes on last frame, "Tap to Open" appears at ~3.2s)
-- `desk-bg-doorway-v1.webp` – desktop backdrop. On screens >= 768px the invitation column is
-  sized to exactly fit the dark doorway slot between the gold rails (measured from the image at load,
-  with a 33.5% default). Phones use full width.
+## Project Structure
 
-Replace either file with the same name to change them.
+- `src/config/weddingConfig.js` – Couple names, wedding date, schedule, venue/calendar links, and `SKIP_OPENING_ANIMATION` toggle.
+- `src/components/sections/` – Modular page sections (`IntroDoorOverlay`, `HeroSection`, `BlessingSection`, `StorySection`, `CountdownSection`, `EventsSection`, `FooterSection`, `FloatingControls`).
+- `src/components/Ornaments.jsx` – Reusable Kerala-inspired ornamental dividers, frames, and motifs.
+- `src/FallingJasmine.jsx` – Continuous falling jasmine petals & flowers canvas effect.
+- `src/assets/` – Bundled WebP/WebM media assets (`opening-v6.webm`, `desk-bg-doorway-v1.webp`, and section illustrations).
 
-## Customising
-Everything lives in `src/App.jsx`: couple photo URLs (`BRIDE_PHOTO_URL`, `GROOM_PHOTO_URL`) at the top,
-initial blessings (`INITIAL_WISHES`), and the section text. Guestbook wishes are stored in the
-visitor's browser (localStorage) only.
+## Hosting on GitHub Pages
+
+`vite.config.js` is configured with `base: './'`, and `.github/workflows/deploy.yml` automatically builds and deploys `dist/` on pushes to `main` or `master`.
+
+1. Push this repository to GitHub (note: GitHub Pages requires a **Public** repository on free GitHub plans).
+2. Open your repository **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Once the workflow finishes, your invitation will be live at `https://<your-username>.github.io/<repo-name>/`.
